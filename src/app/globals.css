@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* 색은 모두 로고에서 가져왔습니다: 붓글씨 진녹색 + 꽃배달 핑크 */
+:root {
+  --green: #294719;
+  --green-deep: #1d3411;
+  --leaf: #6f9a35;
+  --pink: #d92662;
+  --pink-deep: #b91b50;
+  --petal: #fde9ef;
+  --petal-line: #f6c6d5;
+  --ink: #20281b;
+  --muted: #5c6656;
+  --line: #dfe5da;
+  --mist: #f3f6f0;
+}
+
+@theme inline {
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-leaf: var(--leaf);
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-petal: var(--petal);
+  --color-petal-line: var(--petal-line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-mist: var(--mist);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+@media (min-width: 40rem) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 문장 속 선택칸 — 고른 글자 길이에 맞춰 폭이 줄어듭니다 */
+.blank {
+  appearance: none;
+  field-sizing: content;
+  max-width: 100%;
+  cursor: pointer;
+  color: var(--pink);
+  font-weight: 800;
+  padding: 0.08em 1.15em 0.08em 0.3em;
+  border-bottom: 3px solid var(--pink);
+  background: var(--petal)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23d92662' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+    no-repeat right 0.35em center / 0.5em;
+}
+.blank option {
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* 화환 리본: 세로쓰기 + 제비꼬리 끝 */
+.ribbon {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-ribbon), "Batang", serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 22px), 0 100%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.rise {
+  animation: rise 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
